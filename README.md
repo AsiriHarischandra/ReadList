@@ -138,4 +138,17 @@ sequenceDiagram
 
 ## Key decisions
 
-TODO: write at least three decisions in your own words (for example why RTK Query, why Expo, how the infinite scroll works).
+### 1. Why I used RTK Query for the books and thunks for auth and favourites
+The books come from a public HTTP API, and RTK Query already gives me caching, loading and error states, and refetching. That meant I didn't have to write that code by hand. Auth and favourites are different: they work with device storage (secure-store and AsyncStorage) and not just a plain request, so I used slices with thunks there. This keeps each tool in the place where it fits best.
+
+### 2. How my infinite scroll works
+The Home list loads 20 books per page from Open Library. I used RTK Query with `serializeQueryArgs`, `merge` and `forceRefetch`, so every page is stored in one cache entry and new pages are added to the end of the list. When the user nears the bottom, `onEndReached` asks for the next page, but only if no request is already running and the loaded count is below `numFound`. The `merge` step removes duplicates by book id. Pull-to-refresh resets back to page 1, and if page 2 or later fails, the books already loaded stay on screen and a retry button appears in the footer.
+
+### 3. Why Details receives only the book id
+I pass just the id (for example `OL45883W`) through the typed route params and not the whole book object. The Details screen then loads its own data. This keeps navigation params small and serializable, avoids showing stale data, and means the screen could open from a link or from the Favourites tab in the same way.
+
+### 4. Why I moved from React Native CLI to Expo
+I started with the React Native CLI, but my laptop didn't have enough disk space or a fast enough connection to install Android Studio, and I only had an iPhone to test on. Expo Go let me run the app on the iPhone straight away. I replaced the native libraries with Expo-compatible ones: `react-native-keychain` became `expo-secure-store`, MMKV became AsyncStorage, and `react-native-vector-icons` became `@expo/vector-icons`. The token is still stored only in secure-store, and never in AsyncStorage.
+
+### 5. Why I used a feature-based folder structure
+I grouped the code by feature (`auth`, `books`, `favourites`) and not by file type. Each feature has its own screens, API or slice, and hooks, so API calls, state and UI stay separate and are easy to test. Shared parts like the theme, components and utils live in their own folders.
