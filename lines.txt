@@ -1,0 +1,75 @@
+src\navigation\AuthNavigator.tsx:1: import { createNativeStackNavigator } from '@react-navigation/native-stack';
+src\navigation\AuthNavigator.tsx:7: const Stack = createNativeStackNavigator<AuthStackParamList>();
+src\navigation\HomeNavigator.tsx:2: import { createNativeStackNavigator } from '@react-navigation/native-stack';
+src\navigation\HomeNavigator.tsx:12: const Stack = createNativeStackNavigator<HomeStackParamList>();
+src\navigation\RootNavigator.tsx:7: NavigationContainer,
+src\navigation\RootNavigator.tsx:10: import { createNativeStackNavigator } from '@react-navigation/native-stack';
+src\navigation\RootNavigator.tsx:25: const RootStack = createNativeStackNavigator<RootStackParamList>();
+src\navigation\RootNavigator.tsx:76: <NavigationContainer theme={navigationTheme}>
+src\navigation\RootNavigator.tsx:84: </NavigationContainer>
+src\navigation\TabNavigator.tsx:2: import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+src\navigation\TabNavigator.tsx:12: const Tab = createBottomTabNavigator<TabParamList>();
+src\store\index.ts:1: import { configureStore } from '@reduxjs/toolkit';
+src\store\index.ts:8: export const store = configureStore({
+src\features\auth\api\authApi.ts:10: const DUMMYJSON_BASE_URL = 'https://dummyjson.com';
+src\features\auth\api\authApi.ts:15: baseUrl: DUMMYJSON_BASE_URL,
+src\features\auth\screens\LoginScreen.tsx:11: import { zodResolver } from '@hookform/resolvers/zod';
+src\features\auth\screens\LoginScreen.tsx:159: resolver: zodResolver(loginSchema),
+src\features\auth\screens\LoginScreen.tsx:242: Account created! DummyJSON simulates registration — sign in with a DummyJSON demo
+src\features\auth\screens\LoginScreen.tsx:315: title="Fill DummyJSON Demo Credentials"
+src\features\auth\screens\RegisterScreen.tsx:11: import { zodResolver } from '@hookform/resolvers/zod';
+src\features\auth\screens\RegisterScreen.tsx:120: resolver: zodResolver(registerSchema),
+src\features\auth\services\tokenStorage.ts:1: import * as SecureStore from 'expo-secure-store';
+src\features\auth\services\tokenStorage.ts:6: const SECURE_STORE_OPTIONS: SecureStore.SecureStoreOptions = {
+src\features\auth\services\tokenStorage.ts:7: keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+src\features\auth\services\tokenStorage.ts:26: * (iOS Keychain / Android Keystore). No auth tokens ever touch AsyncStorage.
+src\features\auth\services\tokenStorage.ts:31: await SecureStore.setItemAsync(AUTH_SESSION_KEY, payload, SECURE_STORE_OPTIONS);
+src\features\auth\services\tokenStorage.ts:36: const raw = await SecureStore.getItemAsync(AUTH_SESSION_KEY);
+src\features\auth\services\tokenStorage.ts:65: await SecureStore.deleteItemAsync(AUTH_SESSION_KEY);
+src\features\auth\store\authSlice.ts:1: import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+src\features\auth\store\authSlice.ts:18: export const completeLogin = createAsyncThunk<
+src\features\auth\store\authSlice.ts:29: * 2. Validates the token against DummyJSON GET /auth/me.
+src\features\auth\store\authSlice.ts:30: * 3. Clears SecureStore if the server rejects the token (401/403).
+src\features\auth\store\authSlice.ts:31: * 4. Falls back to the cached SecureStore profile if offline so the user stays signed in.
+src\features\auth\store\authSlice.ts:33: export const restoreSession = createAsyncThunk<StoredAuthSession | null>(
+src\features\auth\store\authSlice.ts:43: forceRefetch: true,
+src\features\auth\store\authSlice.ts:68: // Network/offline error: allow graceful offline session restoration from SecureStore
+src\features\auth\store\authSlice.ts:76: export const logout = createAsyncThunk<void>('auth/logout', async (_, { dispatch }) => {
+src\features\auth\store\authSlice.ts:82: const authSlice = createSlice({
+src\features\auth\types\auth.types.ts:19: /** Legacy fallback if DummyJSON returns `token` instead of `accessToken` */
+src\features\auth\validation\authSchemas.ts:3: export const loginSchema = z.object({
+src\features\books\api\bookMappers.ts:91: const totalFound = typeof response.numFound === 'number' ? response.numFound : items.length;
+src\features\books\api\booksApi.ts:10: import { mergeBooksPages } from '../utils/mergeBooksPages';
+src\features\books\api\booksApi.ts:55: serializeQueryArgs: ({ endpointName, queryArgs }) => {
+src\features\books\api\booksApi.ts:61: // Merge incoming page into the existing cache entry (deduping by book.id, or replacing on page 1).
+src\features\books\api\booksApi.ts:62: merge: (currentCache, incomingData) => {
+src\features\books\api\booksApi.ts:63: const merged = mergeBooksPages(currentCache, incomingData);
+src\features\books\api\booksApi.ts:64: currentCache.items = merged.items;
+src\features\books\api\booksApi.ts:65: currentCache.totalFound = merged.totalFound;
+src\features\books\api\booksApi.ts:66: currentCache.page = merged.page;
+src\features\books\api\booksApi.ts:67: currentCache.hasMore = merged.hasMore;
+src\features\books\api\booksApi.ts:71: forceRefetch: ({ currentArg, previousArg }) => {
+src\features\books\hooks\useBooksInfiniteList.ts:38: // Synchronous ref guard prevents FlatList onEndReached from double-firing before state commits
+src\features\books\screens\HomeScreen.tsx:172: onEndReached={loadMore}
+src\features\books\screens\HomeScreen.tsx:173: onEndReachedThreshold={0.4}
+src\features\books\types\book.types.ts:12: numFound: number;
+src\features\books\utils\mergeBooksPages.ts:22: * Pure pagination merger for Open Library book pages.
+src\features\books\utils\mergeBooksPages.ts:25: * - Computes `hasMore` by comparing unique loaded count against Open Library's `totalFound` (`numFound`).
+src\features\books\utils\mergeBooksPages.ts:27: export function mergeBooksPages(
+src\features\books\utils\mergeBooksPages.ts:46: const mergedItems = [...existing.items, ...newItems];
+src\features\books\utils\mergeBooksPages.ts:48: const hasMore = incoming.items.length > 0 && mergedItems.length < totalFound;
+src\features\books\utils\mergeBooksPages.ts:51: items: mergedItems,
+src\features\favourites\services\favouritesStorage.ts:1: import AsyncStorage from '@react-native-async-storage/async-storage';
+src\features\favourites\services\favouritesStorage.ts:23: * Isolated AsyncStorage persistence service for non-sensitive reading-list favourites.
+src\features\favourites\services\favouritesStorage.ts:29: const raw = await AsyncStorage.getItem(FAVOURITES_KEY);
+src\features\favourites\services\favouritesStorage.ts:45: await AsyncStorage.setItem(FAVOURITES_KEY, JSON.stringify(items));
+src\features\favourites\services\favouritesStorage.ts:53: await AsyncStorage.removeItem(FAVOURITES_KEY);
+src\features\favourites\store\favouritesMiddleware.ts:1: import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
+src\features\favourites\store\favouritesMiddleware.ts:17: * every favourite mutation to AsyncStorage for persistence across app restarts.
+src\features\favourites\store\favouritesMiddleware.ts:19: export const favouritesListenerMiddleware = createListenerMiddleware();
+src\features\favourites\store\favouritesMiddleware.ts:21: favouritesListenerMiddleware.startListening({
+src\features\favourites\store\favouritesSlice.ts:2: createAsyncThunk,
+src\features\favourites\store\favouritesSlice.ts:4: createSlice,
+src\features\favourites\store\favouritesSlice.ts:19: export const hydrateFavourites = createAsyncThunk<FavouriteBook[]>(
+src\features\favourites\store\favouritesSlice.ts:24: const favouritesSlice = createSlice({
+jest.config.js:2: preset: 'jest-expo',
