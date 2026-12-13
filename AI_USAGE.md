@@ -1,9 +1,9 @@
 # AI Usage Declaration — ReadList (IN3210)
 
 > **Course:** IN3210 Mobile Applications Development — University of Moratuwa  
-> **Student Name:** `TODO: [Write your full name here]`  
-> **Index Number:** `TODO: [Write your index number here]`  
-> **Date:** `TODO: [Insert submission date]`
+> **Student Name:**  Asiri Harischandra (Harischandra APRA)
+> **Index Number:**  234076A 
+
 
 ---
 
